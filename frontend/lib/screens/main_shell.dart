@@ -3,18 +3,22 @@ import 'package:flutterproject/screens/explore_screen.dart';
 import 'package:flutterproject/screens/post_screen.dart';
 import 'package:flutterproject/screens/profile_screen.dart';
 import 'package:flutterproject/store/app_store.dart';
+import 'package:flutterproject/theme/app_colors.dart';
 
 class MainShell extends StatefulWidget {
   final AppStore store;
 
-  const MainShell({super.key, required this.store});
+  const MainShell({
+    super.key,
+    required this.store,
+  });
 
   @override
   State<MainShell> createState() => _MainShellState();
 }
 
 class _MainShellState extends State<MainShell> {
-  int _tabIndex = 1; // 0: Profile, 1: Explore, 2: Post
+  int _tabIndex = 1;
 
   void _refresh() {
     setState(() {});
@@ -23,8 +27,16 @@ class _MainShellState extends State<MainShell> {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      ProfileScreen(store: widget.store, onChanged: _refresh),
-      ExploreScreen(store: widget.store, onChanged: _refresh),
+      ProfileScreen(
+        store: widget.store,
+        onChanged: _refresh,
+      ),
+
+      ExploreScreen(
+        store: widget.store,
+        onChanged: _refresh,
+      ),
+
       PostScreen(
         store: widget.store,
         onPosted: () {
@@ -36,19 +48,67 @@ class _MainShellState extends State<MainShell> {
     ];
 
     return Scaffold(
-      body: pages[_tabIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _tabIndex,
-        onTap: (index) {
-          setState(() {
-            _tabIndex = index;
-          });
-        },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-          BottomNavigationBarItem(icon: Icon(Icons.explore), label: 'Explore'),
-          BottomNavigationBarItem(icon: Icon(Icons.add_box), label: 'Post'),
-        ],
+      backgroundColor: AppColors.background,
+
+      body: IndexedStack(
+        index: _tabIndex,
+        children: pages,
+      ),
+
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            16, 8, 16, 12,
+          ),
+
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+
+            child: BottomNavigationBar(
+              currentIndex: _tabIndex,
+
+              backgroundColor: AppColors.text,
+
+              selectedItemColor: Colors.white,
+
+              unselectedItemColor:
+              AppColors.secondary.withOpacity(0.7),
+
+              type: BottomNavigationBarType.fixed,
+
+              elevation: 0,
+
+              selectedFontSize: 13,
+              unselectedFontSize: 12,
+
+              onTap: (index) {
+                setState(() {
+                  _tabIndex = index;
+                });
+              },
+
+              items: const [
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.person_outline),
+                  activeIcon: Icon(Icons.person),
+                  label: 'Profile',
+                ),
+
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.explore_outlined),
+                  activeIcon: Icon(Icons.explore),
+                  label: 'Explore',
+                ),
+
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.add_box_outlined),
+                  activeIcon: Icon(Icons.add_box),
+                  label: 'Post',
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
