@@ -1,5 +1,12 @@
+
 import 'package:flutterproject/data/users_data.dart';
 import 'package:flutterproject/models/tasks.dart';
+
+List<TaskModel> tasks=[
+  TaskModel(id: "t1", title: "translate article",
+      category: "translation", description: "Translate a 4000-word article from Arabic to English",
+      deadline: DateTime(2027,02,14), budget: 250, requester: users[0])
+];
 
 final List<TaskModel> initialTasks = [
   TaskModel(
