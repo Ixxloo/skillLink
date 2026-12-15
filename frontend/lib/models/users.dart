@@ -1,35 +1,38 @@
+enum Role{requester, performer}
+
 class UserModel {
   final String id;
   final String name;
   final String email;
-  final String role; // 'Requester' أو 'Performer'
-  final String bio;
   final String password;
+  final Role role;
+  final String bio;
 
-  const UserModel({
+  UserModel({
     required this.id,
     required this.name,
     required this.email,
+    required this.password,
     required this.role,
-    required this.bio,
-    required this.password
-  });
+    this.bio='',
+  }) {
+    if (!email.contains("@")) throw ArgumentError("Invalid email");
+  }
 
-  UserModel copyWith({
-    String? id,
+  UserModel modifyUser({
     String? name,
     String? email,
-    String? role,
-    String? bio,
     String? password,
+    Role? role,
+    String? bio,
   }) {
     return UserModel(
-      id: id ?? this.id,
+      id: this.id,
       name: name ?? this.name,
       email: email ?? this.email,
+      password: password ?? this.password,
       role: role ?? this.role,
       bio: bio ?? this.bio,
-      password: password ?? this.password,
     );
   }
 }

@@ -145,6 +145,7 @@ class AppStore extends ChangeNotifier {
       description: description.trim(),
       category: category.trim(),
       budget: budget,
+      currency: currency,
       deadline: deadline,
       requester: user,
       isMine: true,
