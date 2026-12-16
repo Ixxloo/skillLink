@@ -12,13 +12,14 @@ class AppStore extends ChangeNotifier {
   UserModel? _currentUser;
   final List<TaskModel> _tasks = List<TaskModel>.from(initialTasks);
   final List<SkillModel> _skills = List<SkillModel>.from(initialSkills);
-
   String _searchQuery = '';
   String _selectedCategory = 'All';
   ExploreType _exploreType = ExploreType.skills;
 
   AppStore() {
-    _applyDefaultExploreTypeForRole(_currentUser?.role ?? 'job requester');
+    _applyDefaultExploreTypeForRole(
+      _currentUser?.role ?? Role.requester,
+    );
   }
 
   // --- Core Getters ---
@@ -50,9 +51,8 @@ class AppStore extends ChangeNotifier {
   }
 
   // --- Explore Mode (Skills vs. Tasks) ---
-  void _applyDefaultExploreTypeForRole(String role) {
-    final normalized = role.trim().toLowerCase();
-    if (normalized.contains('provider') || normalized.contains('performer')) {
+  void _applyDefaultExploreTypeForRole(Role role) {
+    if (role == Role.performer) {
       _exploreType = ExploreType.tasks;
     } else {
       _exploreType = ExploreType.skills;
@@ -66,7 +66,10 @@ class AppStore extends ChangeNotifier {
   }
 
   void syncExploreTypeWithCurrentUser() {
-    _applyDefaultExploreTypeForRole(_currentUser?.role ?? 'job requester');
+    _applyDefaultExploreTypeForRole(
+      _currentUser?.role ?? Role.requester,
+    );
+
     notifyListeners();
   }
 
@@ -130,6 +133,7 @@ class AppStore extends ChangeNotifier {
 
   // --- Tasks CRUD ---
   void addTask({
+    String currency = 'USD',
     required String title,
     required String description,
     required String category,
@@ -138,7 +142,9 @@ class AppStore extends ChangeNotifier {
   }) {
     final user = _currentUser;
     if (user == null) return;
-
+    if (!deadline.isAfter(DateTime.now())) {
+      throw ArgumentError("Deadline must be in the future");
+    }
     final newTask = TaskModel(
       id: 't_${DateTime.now().millisecondsSinceEpoch}',
       title: title.trim(),
@@ -168,7 +174,12 @@ class AppStore extends ChangeNotifier {
     final index = _tasks.indexWhere((task) => task.id == id && isTaskMine(task));
     if (index == -1) return;
 
-    _tasks[index] = _tasks[index].copyWith(
+    if (deadline != _tasks[index].deadline) {
+      if (!deadline.isAfter(DateTime.now())) {
+        throw ArgumentError("Deadline must be in the future");
+      }
+    }
+    _tasks[index] = _tasks[index].modifyTask(
       title: title.trim(),
       description: description.trim(),
       category: category.trim(),
@@ -204,7 +215,7 @@ class AppStore extends ChangeNotifier {
       title: title.trim(),
       description: description.trim(),
       category: category.trim(),
-      imageUrl: (cleanedUrl == null || cleanedUrl.isEmpty) ? null : cleanedUrl,
+      imageURL: (cleanedUrl == null || cleanedUrl.isEmpty) ? null : cleanedUrl,
       requester: user,
       isMine: true,
     );
@@ -228,11 +239,11 @@ class AppStore extends ChangeNotifier {
     if (index == -1) return;
 
     final cleanedUrl = imageUrl?.trim();
-    _skills[index] = _skills[index].copyWith(
+    _skills[index] = _skills[index].modifySkill(
       title: title.trim(),
       description: description.trim(),
       category: category.trim(),
-      imageUrl: (cleanedUrl == null || cleanedUrl.isEmpty) ? null : cleanedUrl,
+      imageURL: (cleanedUrl == null || cleanedUrl.isEmpty) ? null : cleanedUrl,
       requester: user,
       isMine: true,
     );
@@ -275,7 +286,10 @@ class AppStore extends ChangeNotifier {
       name: name.trim(),
       email: email.trim(),
       password: password,
-      role: role.trim(),
+      role: role.toLowerCase().contains('provider') ||
+        role.toLowerCase().contains('performer')
+        ? Role.performer
+        : Role.requester,
       bio: bio.trim().isEmpty ? 'SkillLink member' : bio.trim(),
     );
     users.add(newUser);
@@ -292,17 +306,17 @@ class AppStore extends ChangeNotifier {
   void updateCurrentUser({
     required String name,
     required String email,
-    required String role,
+    required Role role,
     required String bio,
     bool syncExploreMode = true,
   }) {
     final user = _currentUser;
     if (user == null) return;
 
-    _currentUser = user.copyWith(
+    _currentUser = user.modifyUser(
       name: name.trim(),
       email: email.trim(),
-      role: role.trim(),
+      role: role,
       bio: bio.trim(),
     );
     if (syncExploreMode) {

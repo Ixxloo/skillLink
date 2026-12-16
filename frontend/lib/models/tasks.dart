@@ -24,8 +24,6 @@ class TaskModel {
   }){
     if(budget<=0)
       throw ArgumentError("Budget must be greater than 0");
-    if(!deadline.isAfter(DateTime.now()))
-      throw ArgumentError("Deadline must be in the future");
   }
 
   TaskModel modifyTask({

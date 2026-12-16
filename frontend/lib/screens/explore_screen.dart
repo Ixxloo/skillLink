@@ -3,6 +3,8 @@ import 'package:flutterproject/models/skills.dart';
 import 'package:flutterproject/models/tasks.dart';
 import 'package:flutterproject/store/app_store.dart';
 import 'package:flutterproject/theme/app_colors.dart';
+import 'package:flutterproject/cards/task_card.dart';
+
 class ExploreScreen extends StatefulWidget {
   final AppStore store;
   final VoidCallback onChanged;
@@ -24,9 +26,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   void initState() {
     super.initState();
 
-    _searchController = TextEditingController(
-      text: widget.store.searchQuery,
-    );
+    _searchController = TextEditingController(text: widget.store.searchQuery);
   }
 
   @override
@@ -34,6 +34,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     _searchController.dispose();
     super.dispose();
   }
+
   Widget _buildHeader() {
     return const Padding(
       padding: EdgeInsets.fromLTRB(20, 20, 20, 24),
@@ -55,43 +56,33 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
           Text(
             'Discover tasks and talented people',
-            style: TextStyle(
-              color: AppColors.secondary,
-              fontSize: 14,
-            ),
+            style: TextStyle(color: AppColors.secondary, fontSize: 14),
           ),
         ],
       ),
     );
   }
+
   Widget _buildSearchField() {
     return TextField(
       controller: _searchController,
 
-      style: const TextStyle(
-        color: AppColors.text,
-      ),
+      style: const TextStyle(color: AppColors.text),
 
       decoration: InputDecoration(
         hintText: 'Search tasks or skills...',
 
-        prefixIcon: const Icon(
-          Icons.search,
-          color: AppColors.primary,
-        ),
+        prefixIcon: const Icon(Icons.search, color: AppColors.primary),
 
         suffixIcon: _searchController.text.isNotEmpty
             ? IconButton(
-          icon: const Icon(
-            Icons.clear,
-            color: AppColors.primary,
-          ),
-          onPressed: () {
-            _searchController.clear();
-            widget.store.setSearchQuery('');
-            widget.onChanged();
-          },
-        )
+                icon: const Icon(Icons.clear, color: AppColors.primary),
+                onPressed: () {
+                  _searchController.clear();
+                  widget.store.setSearchQuery('');
+                  widget.onChanged();
+                },
+              )
             : null,
 
         filled: true,
@@ -104,9 +95,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(
-            color: AppColors.primary,
-          ),
+          borderSide: const BorderSide(color: AppColors.primary),
         ),
       ),
 
@@ -116,6 +105,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       },
     );
   }
+
   Widget _buildSwitch(bool isSkills) {
     return Container(
       padding: const EdgeInsets.all(4),
@@ -148,12 +138,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ),
     );
   }
+
   Widget _buildSwitchButton(
-      String title,
-      IconData icon,
-      bool selected,
-      ExploreType type,
-      ) {
+    String title,
+    IconData icon,
+    bool selected,
+    ExploreType type,
+  ) {
     return GestureDetector(
       onTap: () {
         widget.store.setExploreType(type);
@@ -161,14 +152,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
       },
 
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          vertical: 14,
-        ),
+        padding: const EdgeInsets.symmetric(vertical: 14),
 
         decoration: BoxDecoration(
-          color: selected
-              ? AppColors.primary
-              : Colors.transparent,
+          color: selected ? AppColors.primary : Colors.transparent,
 
           borderRadius: BorderRadius.circular(12),
         ),
@@ -180,9 +167,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             Icon(
               icon,
               size: 20,
-              color: selected
-                  ? Colors.white
-                  : AppColors.text,
+              color: selected ? Colors.white : AppColors.text,
             ),
 
             const SizedBox(width: 8),
@@ -191,9 +176,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               title,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: selected
-                    ? Colors.white
-                    : AppColors.text,
+                color: selected ? Colors.white : AppColors.text,
               ),
             ),
           ],
@@ -201,6 +184,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ),
     );
   }
+
   Widget _buildCategories(List<String> categories) {
     return SizedBox(
       height: 48,
@@ -214,7 +198,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
           final isSelected =
               widget.store.selectedCategory.toLowerCase() ==
-                  category.toLowerCase();
+              category.toLowerCase();
 
           return Padding(
             padding: const EdgeInsets.only(right: 8),
@@ -230,9 +214,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               showCheckmark: false,
 
               labelStyle: TextStyle(
-                color: isSelected
-                    ? Colors.white
-                    : AppColors.text,
+                color: isSelected ? Colors.white : AppColors.text,
               ),
 
               shape: RoundedRectangleBorder(
@@ -242,9 +224,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               side: BorderSide.none,
 
               onSelected: (value) {
-                widget.store.setSelectedCategory(
-                  value ? category : 'All',
-                );
+                widget.store.setSelectedCategory(value ? category : 'All');
 
                 widget.onChanged();
               },
@@ -254,16 +234,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ),
     );
   }
+
   @override
   Widget build(BuildContext context) {
-    final isSkills =
-        widget.store.exploreType == ExploreType.skills;
+    final isSkills = widget.store.exploreType == ExploreType.skills;
 
-    final List<SkillModel> skillsList =
-        widget.store.filteredSkills;
+    final List<SkillModel> skillsList = widget.store.filteredSkills;
 
-    final List<TaskModel> tasksList =
-        widget.store.filteredTasks;
+    final List<TaskModel> tasksList = widget.store.filteredTasks;
 
     final categories = widget.store.categories;
 
@@ -275,10 +253,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
 
           children: [
-            Container(
-              color: AppColors.text,
-              child: _buildHeader(),
-            ),
+            Container(color: AppColors.text, child: _buildHeader()),
 
             Expanded(
               child: Container(
@@ -296,8 +271,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ),
 
                   child: Column(
-                    crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
 
                     children: [
                       _buildSearchField(),
@@ -313,14 +287,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       const SizedBox(height: 16),
 
                       Row(
-                        mainAxisAlignment:
-                        MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
 
                         children: [
                           Text(
-                            isSkills
-                                ? 'Available Skills'
-                                : 'Available Tasks',
+                            isSkills ? 'Available Skills' : 'Available Tasks',
 
                             style: const TextStyle(
                               fontSize: 18,
@@ -332,78 +303,44 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           Text(
                             '${isSkills ? skillsList.length : tasksList.length} results',
 
-                            style: const TextStyle(
-                              color: AppColors.primary,
-                            ),
+                            style: const TextStyle(color: AppColors.primary),
                           ),
                         ],
                       ),
-
                       const SizedBox(height: 12),
 
                       Expanded(
                         child: isSkills
                             ? ListView.builder(
-                          itemCount: skillsList.length,
+                                itemCount: skillsList.length,
+                                itemBuilder: (context, index) {
+                                  final skill = skillsList[index];
 
-                          itemBuilder: (context, index) {
-                            final skill =
-                            skillsList[index];
-
-                            return Card(
-                              color: Colors.white,
-
-                              child: ListTile(
-                                leading: const Icon(
-                                  Icons.workspace_premium,
-                                  color: AppColors.primary,
-                                ),
-
-                                title: Text(skill.title),
-
-                                subtitle: Text(
-                                  '${skill.category}\n'
-                                      '${skill.description}',
-                                ),
-                              ),
-                            );
-                          },
-                        )
+                                  return Card(
+                                    color: Colors.white,
+                                    child: ListTile(
+                                      leading: const Icon(
+                                        Icons.workspace_premium_outlined,
+                                        color: AppColors.primary,
+                                      ),
+                                      title: Text(skill.title),
+                                      subtitle: Text(
+                                        '${skill.category}\n'
+                                        '${skill.description}',
+                                      ),
+                                      trailing: Text(skill.requester.name),
+                                    ),
+                                  );
+                                },
+                              )
                             : ListView.builder(
-                          itemCount: tasksList.length,
+                                itemCount: tasksList.length,
+                                itemBuilder: (context, index) {
+                                  final task = tasksList[index];
 
-                          itemBuilder: (context, index) {
-                            final task =
-                            tasksList[index];
-
-                            return Card(
-                              color: Colors.white,
-
-                              child: ListTile(
-                                leading: const Icon(
-                                  Icons.assignment,
-                                  color: AppColors.primary,
-                                ),
-
-                                title: Text(task.title),
-
-                                subtitle: Text(
-                                  '${task.category}\n'
-                                      '${task.description}',
-                                ),
-
-                                trailing: Text(
-                                  '\$${task.budget}',
-                                  style: const TextStyle(
-                                    color: AppColors.text,
-                                    fontWeight:
-                                    FontWeight.bold,
-                                  ),
-                                ),
+                                  return TaskCard(task: task);
+                                },
                               ),
-                            );
-                          },
-                        ),
                       ),
                     ],
                   ),

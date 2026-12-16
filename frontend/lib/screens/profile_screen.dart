@@ -161,7 +161,7 @@ class ProfileScreen extends StatelessWidget {
                   title: titleController.text,
                   category: categoryController.text,
                   description: descController.text,
-                  imageUrl: skill.imageUrl,
+                  imageUrl: skill.imageURL,
                 );
                 onChanged();
                 Navigator.pop(dialogContext);
@@ -319,9 +319,9 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 10),
             ElevatedButton(
               onPressed: () {
-                final newRole = user.role.toLowerCase().contains('provider')
-                    ? 'job requester'
-                    : 'skill provider';
+                final newRole = user.role == Role.performer
+                    ? Role.requester
+                    : Role.performer;
                 store.updateCurrentUser(
                   name: user.name,
                   email: user.email,
