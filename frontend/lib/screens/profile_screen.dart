@@ -57,6 +57,49 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildAvatar(String? imageURL, {double radius = 24}) {
+    final path = imageURL?.trim() ?? '';
+
+    if (path.isEmpty) {
+      return CircleAvatar(
+        radius: radius,
+        backgroundColor: AppColors.secondary,
+        child: const Icon(Icons.person, color: AppColors.primary),
+      );
+    }
+
+    final Widget imageWidget =
+    (path.startsWith('http://') || path.startsWith('https://'))
+        ? Image.network(
+      path,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => const Icon(
+        Icons.person,
+        color: AppColors.primary,
+      ),
+    )
+        : Image.asset(
+      path,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => const Icon(
+        Icons.person,
+        color: AppColors.primary,
+      ),
+    );
+
+    return CircleAvatar(
+      radius: radius,
+      backgroundColor: AppColors.secondary,
+      child: ClipOval(
+        child: SizedBox(
+          width: radius * 2,
+          height: radius * 2,
+          child: imageWidget,
+        ),
+      ),
+    );
+  }
+
   Widget _buildContactDrawer(BuildContext context, UserModel? user) {
     const supportEmail = 'support@skilllink.app';
     const supportPhone = '+962 7 0000 0000';
@@ -494,10 +537,7 @@ class ProfileScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: ListTile(
-                leading: const CircleAvatar(
-                  backgroundColor: AppColors.secondary,
-                  child: Icon(Icons.person, color: AppColors.primary),
-                ),
+                leading: _buildAvatar(user.imageURL, radius: 24),
                 title: Text(
                   user.name,
                   style: const TextStyle(

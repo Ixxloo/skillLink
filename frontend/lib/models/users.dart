@@ -1,4 +1,6 @@
-enum Role{requester, performer}
+const Object _undefined = Object();
+
+enum Role { requester, performer }
 
 class UserModel {
   final String id;
@@ -7,6 +9,7 @@ class UserModel {
   final String password;
   final Role role;
   final String bio;
+  final String? imageURL;
 
   UserModel({
     required this.id,
@@ -14,7 +17,8 @@ class UserModel {
     required this.email,
     required this.password,
     required this.role,
-    this.bio='',
+    this.bio = '',
+    this.imageURL,
   }) {
     if (!email.contains("@")) throw ArgumentError("Invalid email");
   }
@@ -25,6 +29,7 @@ class UserModel {
     String? password,
     Role? role,
     String? bio,
+    Object? imageURL = _undefined,
   }) {
     return UserModel(
       id: this.id,
@@ -33,6 +38,9 @@ class UserModel {
       password: password ?? this.password,
       role: role ?? this.role,
       bio: bio ?? this.bio,
+      imageURL: identical(imageURL, _undefined)
+          ? this.imageURL
+          : imageURL as String?,
     );
   }
 }

@@ -8,6 +8,7 @@ List<UserModel> users = [
     role: Role.requester,
     bio: "Journalist, writer, content creator",
     password: "12345678",
+    imageURL: "images/mustafa.png",
   ),
   UserModel(
     id: "u2",
@@ -15,7 +16,7 @@ List<UserModel> users = [
     email: "mona@gmail.com",
     role: Role.performer,
     bio: "Arabic-English translator with 7 years experience.",
-    password: "12qw34er",
+    password: "12345678",
   ),
 ];
 
@@ -26,6 +27,7 @@ void registerUser({
   required String password,
   required Role role,
   String bio = '',
+  String? imageURL,
 }) {
   if (password.length < 8)
     throw ArgumentError("Password must be at least 8 characters long");
@@ -38,6 +40,7 @@ void registerUser({
     password: password,
     role: role,
     bio: bio,
+    imageURL: imageURL,
   );
   users.add(newUser);
 }
