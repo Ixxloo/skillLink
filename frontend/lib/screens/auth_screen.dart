@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutterproject/store/app_store.dart';
+import 'package:flutterproject/theme/app_colors.dart';
 
 class AuthScreen extends StatefulWidget {
   final AppStore store;
@@ -37,6 +38,37 @@ class _AuthScreenState extends State<AuthScreen> {
     super.dispose();
   }
 
+  OutlineInputBorder _buildBorder({Color? color, double width = 1.2}) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(
+        color: color ?? AppColors.text.withValues(alpha: 0.25),
+        width: width,
+      ),
+    );
+  }
+
+  InputDecoration _buildDecoration({
+    required String label,
+    required String hint,
+    required IconData prefixIcon,
+    Widget? suffixIcon,
+  }) {
+    return InputDecoration(
+      labelText: label,
+      hintText: hint,
+      filled: true,
+      fillColor: Colors.white,
+      prefixIcon: Icon(prefixIcon, color: AppColors.primary),
+      suffixIcon: suffixIcon,
+      border: _buildBorder(),
+      enabledBorder: _buildBorder(),
+      focusedBorder: _buildBorder(color: AppColors.primary, width: 1.8),
+      errorBorder: _buildBorder(color: Colors.red, width: 1.4),
+      focusedErrorBorder: _buildBorder(color: Colors.red, width: 1.8),
+    );
+  }
+
   void _submit() {
     setState(() => _errorMessage = null);
     if (!_formKey.currentState!.validate()) return;
@@ -56,24 +88,30 @@ class _AuthScreenState extends State<AuthScreen> {
 
       widget.onSuccess();
     } else {
-      widget.store.signUp(
-        name: _nameController.text,
-        email: _emailController.text,
-        password: _passwordController.text,
-        role: _role,
-        bio: _bioController.text,
-      );
-
-      widget.onSuccess();
+      try {
+        widget.store.signUp(
+          name: _nameController.text,
+          email: _emailController.text,
+          password: _passwordController.text,
+          role: _role,
+          bio: _bioController.text,
+        );
+        widget.onSuccess();
+      } catch (e) {
+        setState(() {
+          _errorMessage = e.toString().replaceFirst('Bad state: ', '');
+        });
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(_isLogin ? 'Login' : 'Sign Up'),
-        backgroundColor: Colors.indigo,
+        backgroundColor: AppColors.text,
         foregroundColor: Colors.white,
       ),
       body: Padding(
@@ -88,9 +126,9 @@ class _AuthScreenState extends State<AuthScreen> {
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor:
-                        _isLogin ? Colors.indigo : Colors.grey[300],
+                        _isLogin ? AppColors.primary : AppColors.secondary,
                         foregroundColor:
-                        _isLogin ? Colors.white : Colors.black,
+                        _isLogin ? Colors.white : AppColors.text,
                       ),
                       onPressed: () => setState(() {
                         _isLogin = true;
@@ -104,9 +142,9 @@ class _AuthScreenState extends State<AuthScreen> {
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor:
-                        !_isLogin ? Colors.indigo : Colors.grey[300],
+                        !_isLogin ? AppColors.primary : AppColors.secondary,
                         foregroundColor:
-                        !_isLogin ? Colors.white : Colors.black,
+                        !_isLogin ? Colors.white : AppColors.text,
                       ),
                       onPressed: () => setState(() {
                         _isLogin = false;
@@ -121,10 +159,10 @@ class _AuthScreenState extends State<AuthScreen> {
               if (!_isLogin) ...[
                 TextFormField(
                   controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Full Name',
-                    hintText: 'Enter your name',
-                    border: OutlineInputBorder(),
+                  decoration: _buildDecoration(
+                    label: 'Full Name',
+                    hint: 'Enter your name',
+                    prefixIcon: Icons.person_outline,
                   ),
                   validator: (val) =>
                   (val == null || val.trim().isEmpty) ? 'Enter name' : null,
@@ -134,10 +172,10 @@ class _AuthScreenState extends State<AuthScreen> {
               TextFormField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(
-                  labelText: 'Email',
-                  hintText: 'Enter your email',
-                  border: OutlineInputBorder(),
+                decoration: _buildDecoration(
+                  label: 'Email',
+                  hint: 'Enter your email',
+                  prefixIcon: Icons.email_outlined,
                 ),
                 validator: (val) {
                   if (val == null || val.trim().isEmpty || !val.contains('@')) {
@@ -150,14 +188,14 @@ class _AuthScreenState extends State<AuthScreen> {
               TextFormField(
                 controller: _passwordController,
                 obscureText: true,
-                decoration: const InputDecoration(
-                  labelText: 'Password',
-                  hintText: 'Enter your password',
-                  border: OutlineInputBorder(),
+                decoration: _buildDecoration(
+                  label: 'Password',
+                  hint: 'Enter your password',
+                  prefixIcon: Icons.lock_outline,
                 ),
                 validator: (val) {
-                  if (val == null || val.length < 6) {
-                    return 'Password must be at least 6 characters';
+                  if (val == null || val.length < 8) {
+                    return 'Password must be at least 8 characters';
                   }
                   return null;
                 },
@@ -167,10 +205,10 @@ class _AuthScreenState extends State<AuthScreen> {
                 TextFormField(
                   controller: _confirmPasswordController,
                   obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Confirm Password',
-                    hintText: 'Re-enter your password',
-                    border: OutlineInputBorder(),
+                  decoration: _buildDecoration(
+                    label: 'Confirm Password',
+                    hint: 'Re-enter your password',
+                    prefixIcon: Icons.lock_reset_outlined,
                   ),
                   validator: (val) {
                     if (val != _passwordController.text) {
@@ -186,12 +224,14 @@ class _AuthScreenState extends State<AuthScreen> {
                     Radio<String>(
                       value: 'job requester',
                       groupValue: _role,
+                      activeColor: AppColors.primary,
                       onChanged: (val) => setState(() => _role = val!),
                     ),
                     const Text('Requester'),
                     Radio<String>(
                       value: 'skill provider',
                       groupValue: _role,
+                      activeColor: AppColors.primary,
                       onChanged: (val) => setState(() => _role = val!),
                     ),
                     const Text('Provider'),
@@ -200,10 +240,14 @@ class _AuthScreenState extends State<AuthScreen> {
                 const SizedBox(height: 6),
                 TextFormField(
                   controller: _bioController,
-                  decoration: const InputDecoration(
-                    labelText: 'Bio',
-                    hintText: 'Short description about you',
-                    border: OutlineInputBorder(),
+                  maxLength: 150,
+                  minLines: 2,
+                  maxLines: 4,
+                  keyboardType: TextInputType.multiline,
+                  decoration: _buildDecoration(
+                    label: 'Bio',
+                    hint: 'Short description about you',
+                    prefixIcon: Icons.info_outline,
                   ),
                 ),
               ],
@@ -216,6 +260,14 @@ class _AuthScreenState extends State<AuthScreen> {
               ],
               const SizedBox(height: 18),
               ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
                 onPressed: _submit,
                 child: Text(_isLogin ? 'Login' : 'Create Account'),
               ),
