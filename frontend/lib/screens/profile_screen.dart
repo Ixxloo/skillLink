@@ -366,6 +366,7 @@ class ProfileScreen extends StatelessWidget {
     final descController = TextEditingController(text: task.description);
     final budgetController =
     TextEditingController(text: task.budget.toString());
+    final currencyController=TextEditingController(text: task.currency);
 
     showDialog(
       context: context,
@@ -415,6 +416,15 @@ class ProfileScreen extends StatelessWidget {
                     hint: 'Enter budget',
                   ),
                 ),
+                const SizedBox(height: 10),
+                TextFormField(
+                  controller: currencyController,
+                  textCapitalization: TextCapitalization.characters,
+                  decoration: _buildDecoration(
+                    label: 'currency',
+                    hint: 'eg: USD, EUR, JOD',
+                  ),
+                ),
               ],
             ),
           ),
@@ -434,6 +444,7 @@ class ProfileScreen extends StatelessWidget {
               ),
               onPressed: () {
                 if (titleController.text.trim().isEmpty) return;
+                if (currencyController.text.trim().isEmpty) return;
                 final updatedBudget =
                     double.tryParse(budgetController.text) ?? task.budget;
                 store.updateMyTask(
@@ -442,6 +453,7 @@ class ProfileScreen extends StatelessWidget {
                   category: categoryController.text,
                   description: descController.text,
                   budget: updatedBudget,
+                  currency: currencyController.text.trim().toUpperCase(),
                   deadline: task.deadline,
                 );
                 onChanged();
@@ -677,7 +689,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                   subtitle: Text(
-                    '${t.category} • \$${t.budget}',
+                    '${t.category} • ${t.budget} ${t.currency}',
                     style: const TextStyle(color: AppColors.primary),
                   ),
                   trailing: Row(

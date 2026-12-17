@@ -166,6 +166,7 @@ class AppStore extends ChangeNotifier {
     required String description,
     required String category,
     required double budget,
+    required String currency,
     required DateTime deadline,
   }) {
     final user = _currentUser;
@@ -184,6 +185,7 @@ class AppStore extends ChangeNotifier {
       description: description.trim(),
       category: category.trim(),
       budget: budget,
+      currency: currency.trim().toUpperCase(),
       deadline: deadline,
       requester: user,
       isMine: true,
