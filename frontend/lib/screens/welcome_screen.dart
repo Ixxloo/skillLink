@@ -55,7 +55,7 @@ class WelcomeScreen extends StatelessWidget {
             Icon(
               Icons.handshake,
               size: 72,
-              color: AppColors.primary,
+              color: AppColors.accent,
             ),
             const SizedBox(height: 16),
             const Text(
