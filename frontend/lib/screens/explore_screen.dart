@@ -328,7 +328,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         '${skill.category}\n'
                                         '${skill.description}',
                                       ),
-                                      trailing: Text(skill.requester.name),
+                                      trailing: Text(skill.performer.name),
                                     ),
                                   );
                                 },

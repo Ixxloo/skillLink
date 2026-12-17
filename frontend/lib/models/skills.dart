@@ -7,7 +7,7 @@ class SkillModel {
   final String description;
   final String category;
   final String? imageURL;
-  final UserModel requester;
+  final UserModel performer;
   final bool isMine;
 
   SkillModel({
@@ -16,7 +16,7 @@ class SkillModel {
     required this.description,
     required this.category,
     this.imageURL,
-    required this.requester,
+    required this.performer,
     this.isMine=false,
   });
 
@@ -25,7 +25,7 @@ class SkillModel {
     String? description,
     String? category,
     Object? imageURL=undefined,
-    UserModel? requester,
+    UserModel? performer,
     bool? isMine,
   }) {
     return SkillModel(
@@ -34,7 +34,7 @@ class SkillModel {
       description: description ?? this.description,
       category: category ?? this.category,
       imageURL: identical(imageURL, undefined)? this.imageURL : imageURL as String?,
-      requester: requester ?? this.requester,
+      performer: performer ?? this.performer,
       isMine: isMine ?? this.isMine,
     );
   }

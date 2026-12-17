@@ -46,7 +46,7 @@ class skill_card extends StatelessWidget {
                         children: [
                           Text("Requester: "),
                           Text(
-                            initialSkills[i].requester.name,
+                            initialSkills[i].performer.name,
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                         ],

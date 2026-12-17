@@ -37,7 +37,7 @@ class _MainShellState extends State<MainShell> {
         onChanged: _refresh,
       ),
 
-      PostScreen(
+      post_screen(
         store: widget.store,
         onPosted: () {
           setState(() {

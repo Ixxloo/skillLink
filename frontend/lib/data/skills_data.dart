@@ -7,6 +7,6 @@ final List<SkillModel> initialSkills = [
     title: 'Arabic-English Translation',
     category: 'translation',
     description: 'I can translate any article, document, or digital work from Arabic to English with clear, natural phrasing.',
-    requester: users[1],
+    performer: users[1],
   ),
 ];

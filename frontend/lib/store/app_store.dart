@@ -83,7 +83,7 @@ class AppStore extends ChangeNotifier {
   bool isSkillMine(SkillModel skill) {
     final user = _currentUser;
     if (user == null) return false;
-    return skill.isMine || skill.requester.id == user.id;
+    return skill.isMine || skill.performer.id == user.id;
   }
 
   List<TaskModel> get myTasks => _tasks.where(isTaskMine).toList();
@@ -216,7 +216,7 @@ class AppStore extends ChangeNotifier {
       description: description.trim(),
       category: category.trim(),
       imageURL: (cleanedUrl == null || cleanedUrl.isEmpty) ? null : cleanedUrl,
-      requester: user,
+      performer: user,
       isMine: true,
     );
     _skills.insert(0, newSkill);
@@ -244,7 +244,7 @@ class AppStore extends ChangeNotifier {
       description: description.trim(),
       category: category.trim(),
       imageURL: (cleanedUrl == null || cleanedUrl.isEmpty) ? null : cleanedUrl,
-      requester: user,
+      performer: user,
       isMine: true,
     );
     notifyListeners();
