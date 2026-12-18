@@ -206,18 +206,15 @@ class AppStore extends ChangeNotifier {
     required String title,
     required String description,
     required String category,
-    String? imageUrl,
   }) {
     final user = _currentUser;
     if (user == null) return;
 
-    final cleanedUrl = imageUrl?.trim();
     final newSkill = SkillModel(
       id: 's_${DateTime.now().millisecondsSinceEpoch}',
       title: title.trim(),
       description: description.trim(),
       category: category.trim(),
-      imageURL: (cleanedUrl == null || cleanedUrl.isEmpty) ? null : cleanedUrl,
       performer: user,
       isMine: true,
     );
@@ -230,7 +227,6 @@ class AppStore extends ChangeNotifier {
     required String title,
     required String description,
     required String category,
-    String? imageUrl,
   }) {
     final user = _currentUser;
     if (user == null) return;
@@ -240,12 +236,10 @@ class AppStore extends ChangeNotifier {
     );
     if (index == -1) return;
 
-    final cleanedUrl = imageUrl?.trim();
     _skills[index] = _skills[index].modifySkill(
       title: title.trim(),
       description: description.trim(),
       category: category.trim(),
-      imageURL: (cleanedUrl == null || cleanedUrl.isEmpty) ? null : cleanedUrl,
       performer: user,
       isMine: true,
     );

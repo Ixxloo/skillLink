@@ -3,6 +3,7 @@ import 'package:flutterproject/models/users.dart';
 import 'package:flutterproject/store/app_store.dart';
 import 'package:flutterproject/screens/auth_screen.dart';
 import 'package:flutterproject/theme/app_colors.dart';
+import 'package:flutterproject/data/currencies_data.dart';
 
 class post_screen extends StatefulWidget {
   final VoidCallback onPosted;
@@ -18,27 +19,25 @@ class _post_screenState extends State<post_screen> {
   TextEditingController _skillTitle=TextEditingController();
   TextEditingController _skillCategory=TextEditingController();
   TextEditingController _skillDescription=TextEditingController();
-  TextEditingController _image=TextEditingController();
   TextEditingController _budget=TextEditingController();
   TextEditingController _taskTitle=TextEditingController();
   TextEditingController _taskCategory=TextEditingController();
   TextEditingController _taskDescription=TextEditingController();
-  TextEditingController _currency=TextEditingController();
   DateTime? _deadline;
 
   final sk=GlobalKey<FormState>();
   final tk=GlobalKey<FormState>();
 
+  String selectedCurrency="JOD";
+
   void dispose(){
     _skillTitle.dispose();
     _skillCategory.dispose();
     _skillDescription.dispose();
-    _image.dispose();
     _taskTitle.dispose();
     _taskCategory.dispose();
     _taskDescription.dispose();
     _budget.dispose();
-    _currency.dispose();
     super.dispose();
   }
 
@@ -57,11 +56,6 @@ class _post_screenState extends State<post_screen> {
     })));
   }
 
-  String? imageValidator(String? s){
-    if(s==null || s.isEmpty || s.startsWith("http"))
-      return null;
-    return "Invalid image URL";
-  }
   String? titleValidator(String? s){
     if(s!=null && s.trim().isNotEmpty)
       return null;
@@ -97,11 +91,6 @@ class _post_screenState extends State<post_screen> {
       if(double.parse(s)>0)
         return null;
     return "Please enter a valid amount to be paid for the task";
-  }
-  String? currencyValidator(String? s){
-    if(s!=null && s.trim().isNotEmpty)
-      return null;
-    return "Please enter a valid currency for the budget";
   }
 
   Future<void> selectDeadline() async{
@@ -175,11 +164,6 @@ class _post_screenState extends State<post_screen> {
                 filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)), maxLines: 4,),
                 ),),
               SizedBox(height: 15),
-                Align(alignment: Alignment.topCenter,
-                  child: SizedBox(width: 500, child: TextFormField(controller: _image, validator: imageValidator,
-                decoration: InputDecoration(hintText: "image URL (optional): "),),
-                ),),
-              SizedBox(height: 15),
             ],)),
           ) : Expanded(
             child: Form(key: tk, child: ListView(children: [
@@ -211,8 +195,11 @@ class _post_screenState extends State<post_screen> {
                 ),),
               SizedBox(height: 15),
                 Align(alignment: Alignment.topCenter,
-                  child: SizedBox(width: 500, child: TextFormField(controller: _currency, validator: currencyValidator,
-                decoration: InputDecoration(hintText: "currency (eg: USD, EUR, JOD): ",
+                  child: SizedBox(width: 500, child: DropdownButtonFormField<String>(items: currencies, initialValue: selectedCurrency, onChanged: (s){
+                    setState(() {
+                      selectedCurrency=s!;
+                    });
+                  }, decoration: InputDecoration(
                   border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
                 filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
                 ),),
@@ -230,32 +217,31 @@ class _post_screenState extends State<post_screen> {
             ],)),
           ),
           ElevatedButton(onPressed: (){
-            setState(() {
-              if(isSkill? sk.currentState!.validate() : tk.currentState!.validate()){
-                if(isSkill){
-                  widget.store.addSkill(title: _skillTitle.text, description: _skillDescription.text, category: _skillCategory.text, imageUrl: _image.text);
-                  _skillTitle.clear();
-                  _skillCategory.clear();
-                  _skillDescription.clear();
-                  _image.clear();
-                  sk.currentState!.reset();
-                  widget.onPosted();
+                if(isSkill? sk.currentState!.validate() : tk.currentState!.validate()){
+                  if(isSkill){
+                    widget.store.addSkill(title: _skillTitle.text, description: _skillDescription.text, category: _skillCategory.text);
+                    _skillTitle.clear();
+                    _skillCategory.clear();
+                    _skillDescription.clear();
+                    sk.currentState!.reset();
+                    widget.onPosted();
+                  }
+                  else if(!isSkill && _deadline==null)
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Deadline required!")));
+                  else{
+                    widget.store.addTask(title: _taskTitle.text, description: _taskDescription.text, category: _taskCategory.text, budget: double.parse(_budget.text), currency: selectedCurrency, deadline: _deadline!);
+                    _taskTitle.clear();
+                    _taskDescription.clear();
+                    _taskCategory.clear();
+                    _budget.clear();
+                    tk.currentState!.reset();
+                    setState(() {
+                      selectedCurrency="JOD";
+                      _deadline=null;
+                    });
+                    widget.onPosted();
+                  }
                 }
-                else if(!isSkill && _deadline==null)
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Deadline required!")));
-                else{
-                  widget.store.addTask(title: _taskTitle.text, description: _taskDescription.text, category: _taskCategory.text, budget: double.parse(_budget.text), currency: _currency.text, deadline: _deadline!);
-                  _taskTitle.clear();
-                  _taskDescription.clear();
-                  _taskCategory.clear();
-                  _budget.clear();
-                  _currency.clear();
-                  _deadline=null;
-                  tk.currentState!.reset();
-                  widget.onPosted();
-                }
-              }
-            });
           }, child: Text("Post"), style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary, foregroundColor: Colors.white),)
         ],),

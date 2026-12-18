@@ -6,6 +6,7 @@ import 'package:flutterproject/screens/auth_screen.dart';
 import 'package:flutterproject/screens/welcome_screen.dart';
 import 'package:flutterproject/store/app_store.dart';
 import 'package:flutterproject/theme/app_colors.dart';
+import 'package:flutterproject/data/currencies_data.dart';
 
 class ProfileScreen extends StatelessWidget {
   final AppStore store;
@@ -347,7 +348,6 @@ class ProfileScreen extends StatelessWidget {
                   title: titleController.text,
                   category: categoryController.text,
                   description: descController.text,
-                  imageUrl: skill.imageURL,
                 );
                 onChanged();
                 Navigator.pop(dialogContext);
@@ -366,7 +366,7 @@ class ProfileScreen extends StatelessWidget {
     final descController = TextEditingController(text: task.description);
     final budgetController =
     TextEditingController(text: task.budget.toString());
-    final currencyController=TextEditingController(text: task.currency);
+    String selectedCurrency=task.currency;
 
     showDialog(
       context: context,
@@ -417,14 +417,11 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                TextFormField(
-                  controller: currencyController,
-                  textCapitalization: TextCapitalization.characters,
-                  decoration: _buildDecoration(
-                    label: 'currency',
-                    hint: 'eg: USD, EUR, JOD',
-                  ),
-                ),
+                DropdownButtonFormField<String>(items: currencies, initialValue: selectedCurrency,
+                    decoration: _buildDecoration(label: "Currency", hint: "select currency"),
+                    onChanged: (s){
+                  selectedCurrency=s!;
+                })
               ],
             ),
           ),
@@ -444,7 +441,6 @@ class ProfileScreen extends StatelessWidget {
               ),
               onPressed: () {
                 if (titleController.text.trim().isEmpty) return;
-                if (currencyController.text.trim().isEmpty) return;
                 final updatedBudget =
                     double.tryParse(budgetController.text) ?? task.budget;
                 store.updateMyTask(
@@ -453,7 +449,7 @@ class ProfileScreen extends StatelessWidget {
                   category: categoryController.text,
                   description: descController.text,
                   budget: updatedBudget,
-                  currency: currencyController.text.trim().toUpperCase(),
+                  currency: selectedCurrency,
                   deadline: task.deadline,
                 );
                 onChanged();
