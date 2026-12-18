@@ -173,18 +173,8 @@ class TaskCard extends StatelessWidget {
                       ),
                     ),
                   ),
-
-                  const Text(
-                    'View details',
-                    style: TextStyle(
-                      color: AppColors.primary,
-                    ),
-                  ),
-
-                  const Icon(
-                    Icons.chevron_right,
-                    color: AppColors.primary,
-                  ),
+                  Text("Contact"),
+                  IconButton(onPressed: (){}, icon: Icon(Icons.mail))
                 ],
               ),
             ],
