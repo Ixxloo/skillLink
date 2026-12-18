@@ -113,7 +113,7 @@ class _post_screenState extends State<post_screen> {
         child: Center(
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Text("You must be logged in in order to post", style: TextStyle(
-              fontSize: 20, color: AppColors.text
+                fontSize: 20, color: AppColors.text
             ),),
             SizedBox(height: 20,),
             ElevatedButton(onPressed: (){
@@ -135,113 +135,113 @@ class _post_screenState extends State<post_screen> {
               isSkill=!isSkill;
             });
           }, child: Text(isSkill? "Switch to Task" : "Switch to Skill"), style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.primary, foregroundColor: Colors.white, 
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))
+              backgroundColor: AppColors.primary, foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))
           ),),
           SizedBox(height: 60,),
           Text(isSkill? "Skill Form" : "Task Form", style: TextStyle(
-            fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.text
+              fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.text
           ),),
           SizedBox(height: 10,),
           isSkill? Expanded(
             child: Form(key: sk, child: ListView(children: [
               Align(alignment: Alignment.topCenter,
                 child: SizedBox(width: 500, child: TextFormField(controller: _skillTitle, validator: titleValidator,
-                decoration: InputDecoration(hintText: "title: ", border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
-                    filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
-              ),),
-              SizedBox(height: 15),
-                Align(alignment: Alignment.topCenter,
-                  child: SizedBox(width: 500, child: TextFormField(controller: _skillCategory, validator: categoryValidator,
-                decoration: InputDecoration(hintText: "category: ", border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
-                filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
+                  decoration: InputDecoration(hintText: "title: ", border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
+                      filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
                 ),),
               SizedBox(height: 15),
-                Align(alignment: Alignment.topCenter,
-                  child: SizedBox(width: 500, child: TextFormField(controller: _skillDescription, validator: descriptionValidator,
-                decoration: InputDecoration(hintText: "description: ",
-                    border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
-                filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)), maxLines: 4,),
+              Align(alignment: Alignment.topCenter,
+                child: SizedBox(width: 500, child: TextFormField(controller: _skillCategory, validator: categoryValidator,
+                  decoration: InputDecoration(hintText: "category: ", border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
+                      filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
+                ),),
+              SizedBox(height: 15),
+              Align(alignment: Alignment.topCenter,
+                child: SizedBox(width: 500, child: TextFormField(controller: _skillDescription, validator: descriptionValidator,
+                  decoration: InputDecoration(hintText: "description: ",
+                      border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
+                      filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)), maxLines: 4,),
                 ),),
               SizedBox(height: 15),
             ],)),
           ) : Expanded(
             child: Form(key: tk, child: ListView(children: [
               Align(alignment: Alignment.topCenter,
-              child: SizedBox(width: 500, child: TextFormField(controller: _taskTitle, validator: titleValidator2,
-                decoration: InputDecoration(hintText: "title: ",
+                child: SizedBox(width: 500, child: TextFormField(controller: _taskTitle, validator: titleValidator2,
+                  decoration: InputDecoration(hintText: "title: ",
+                      border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
+                      filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
+                ),),
+              SizedBox(height: 15),
+              Align(alignment: Alignment.topCenter,
+                child: SizedBox(width: 500, child: TextFormField(controller: _taskCategory, validator: categoryValidator2,
+                  decoration: InputDecoration(hintText: "category: ",
+                      border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
+                      filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
+                ),),
+              SizedBox(height: 15),
+              Align(alignment: Alignment.topCenter,
+                child: SizedBox(width: 500, child: TextFormField(controller: _taskDescription, validator: descriptionValidator2,
+                  decoration: InputDecoration(hintText: "description: ", border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
+                      filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)), maxLines: 4,),
+                ),),
+              SizedBox(height: 15),
+              Align(alignment: Alignment.topCenter,
+                child: SizedBox(width: 500, child: TextFormField(controller: _budget, validator: budgetValidator,
+                  decoration: InputDecoration(hintText: "task budget: ",
+                      border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
+                      filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
+                ),),
+              SizedBox(height: 15),
+              Align(alignment: Alignment.topCenter,
+                child: SizedBox(width: 500, child: DropdownButtonFormField<String>(items: currencies, initialValue: selectedCurrency, onChanged: (s){
+                  setState(() {
+                    selectedCurrency=s!;
+                  });
+                }, decoration: InputDecoration(
                     border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
-                filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
+                    filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
                 ),),
               SizedBox(height: 15),
-                Align(alignment: Alignment.topCenter,
-                  child: SizedBox(width: 500, child: TextFormField(controller: _taskCategory, validator: categoryValidator2,
-                decoration: InputDecoration(hintText: "category: ",
-                    border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
-                filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
-                ),),
-              SizedBox(height: 15),
-                Align(alignment: Alignment.topCenter,
-                  child: SizedBox(width: 500, child: TextFormField(controller: _taskDescription, validator: descriptionValidator2,
-                decoration: InputDecoration(hintText: "description: ", border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
-                filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)), maxLines: 4,),
-                ),),
-              SizedBox(height: 15),
-                Align(alignment: Alignment.topCenter,
-                  child: SizedBox(width: 500, child: TextFormField(controller: _budget, validator: budgetValidator,
-                decoration: InputDecoration(hintText: "task budget: ",
-                    border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
-                filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
-                ),),
-              SizedBox(height: 15),
-                Align(alignment: Alignment.topCenter,
-                  child: SizedBox(width: 500, child: DropdownButtonFormField<String>(items: currencies, initialValue: selectedCurrency, onChanged: (s){
-                    setState(() {
-                      selectedCurrency=s!;
-                    });
-                  }, decoration: InputDecoration(
-                  border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.accent)),
-                filled: true, fillColor: AppColors.secondary, hintStyle: TextStyle(color: AppColors.accent)),),
-                ),),
-              SizedBox(height: 15),
-                Align(alignment: Alignment.topCenter,
-                  child: SizedBox(width: 500,
-                child: ElevatedButton(onPressed: (){
+              Align(alignment: Alignment.topCenter,
+                child: SizedBox(width: 500,
+                  child: ElevatedButton(onPressed: (){
                     selectDeadline();
-                }, child: Text(_deadline==null? "Please select a deadline date" : "${_deadline!.day}/${_deadline!.month}/${_deadline!.year}"),
-                  style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.secondary, foregroundColor: AppColors.text,
-                    side: BorderSide(color: AppColors.primary)
+                  }, child: Text(_deadline==null? "Please select a deadline date" : "${_deadline!.day}/${_deadline!.month}/${_deadline!.year}"),
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.secondary, foregroundColor: AppColors.text,
+                        side: BorderSide(color: AppColors.primary)
+                    ),),
                 ),),
-              ),),
             ],)),
           ),
           ElevatedButton(onPressed: (){
-                if(isSkill? sk.currentState!.validate() : tk.currentState!.validate()){
-                  if(isSkill){
-                    widget.store.addSkill(title: _skillTitle.text, description: _skillDescription.text, category: _skillCategory.text);
-                    _skillTitle.clear();
-                    _skillCategory.clear();
-                    _skillDescription.clear();
-                    sk.currentState!.reset();
-                    widget.onPosted();
-                  }
-                  else if(!isSkill && _deadline==null)
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Deadline required!")));
-                  else{
-                    widget.store.addTask(title: _taskTitle.text, description: _taskDescription.text, category: _taskCategory.text, budget: double.parse(_budget.text), currency: selectedCurrency, deadline: _deadline!);
-                    _taskTitle.clear();
-                    _taskDescription.clear();
-                    _taskCategory.clear();
-                    _budget.clear();
-                    tk.currentState!.reset();
-                    setState(() {
-                      selectedCurrency="JOD";
-                      _deadline=null;
-                    });
-                    widget.onPosted();
-                  }
-                }
+            if(isSkill? sk.currentState!.validate() : tk.currentState!.validate()){
+              if(isSkill){
+                widget.store.addSkill(title: _skillTitle.text, description: _skillDescription.text, category: _skillCategory.text);
+                _skillTitle.clear();
+                _skillCategory.clear();
+                _skillDescription.clear();
+                sk.currentState!.reset();
+                widget.onPosted();
+              }
+              else if(!isSkill && _deadline==null)
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Deadline required!")));
+              else{
+                widget.store.addTask(title: _taskTitle.text, description: _taskDescription.text, category: _taskCategory.text, budget: double.parse(_budget.text), currency: selectedCurrency, deadline: _deadline!);
+                _taskTitle.clear();
+                _taskDescription.clear();
+                _taskCategory.clear();
+                _budget.clear();
+                tk.currentState!.reset();
+                setState(() {
+                  selectedCurrency="JOD";
+                  _deadline=null;
+                });
+                widget.onPosted();
+              }
+            }
           }, child: Text("Post"), style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary, foregroundColor: Colors.white),)
         ],),
