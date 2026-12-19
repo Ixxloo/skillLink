@@ -87,7 +87,7 @@ class WelcomeScreen extends StatelessWidget {
                 ),
               ),
               onPressed: () => _openAuth(context),
-              child: Text('Login / Sign Up'),
+              child: Text('Log in / Sign up'),
             ),
             SizedBox(height: 10),
             OutlinedButton(

@@ -437,7 +437,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                   subtitle: Text(
-                    'Login or create an account to manage your profile.',
+                    'Log in or create an account to manage your profile.',
                     style: TextStyle(color: AppColors.text),
                   ),
                 ),
@@ -453,7 +453,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
                 onPressed: () => _openAuth(context),
-                child: Text('Login / Sign Up'),
+                child: Text('Log in / Sign up'),
               ),
             ],
           ),
@@ -548,7 +548,7 @@ class ProfileScreen extends StatelessWidget {
                       (route) => false,
                 );
               },
-              child: Text('Log Out'),
+              child: Text('Log out'),
             ),
             SizedBox(height: 16),
             Text(
