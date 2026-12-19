@@ -108,7 +108,7 @@ class _AuthScreenState extends State<AuthScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text(_isLogin ? 'Login' : 'Sign Up'),
+        title: Text(_isLogin ? 'Log in' : 'Sign up'),
         backgroundColor: AppColors.header,
         foregroundColor: AppColors.onHeader,
       ),
@@ -134,7 +134,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         _isLogin = true;
                         _errorMessage = null;
                       }),
-                      child: Text('Login'),
+                      child: Text('Log in'),
                     ),
                   ),
                   SizedBox(width: 10),
@@ -152,7 +152,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         _isLogin = false;
                         _errorMessage = null;
                       }),
-                      child: Text('Sign Up'),
+                      child: Text('Sign up'),
                     ),
                   ),
                 ],
@@ -291,7 +291,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   ),
                 ),
                 onPressed: _submit,
-                child: Text(_isLogin ? 'Login' : 'Create Account'),
+                child: Text(_isLogin ? 'Log in' : 'Create Account'),
               ),
             ],
           ),
