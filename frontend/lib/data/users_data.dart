@@ -18,6 +18,16 @@ List<UserModel> users = [
     bio: "Arabic-English translator with 7 years experience.",
     password: "12345678",
   ),
+  UserModel(
+    id: "u3",
+    name: "Mohmmad",
+    email: "mohmmad@gmail.com",
+    role: Role.requester,
+    bio: "lawyer has 5 year experince",
+    password: "12345678",
+    imageURL: "images/moh.jpg",
+
+  ),
 ];
 
 void registerUser({

@@ -6,11 +6,7 @@ class AuthScreen extends StatefulWidget {
   final AppStore store;
   final VoidCallback onSuccess;
 
-  const AuthScreen({
-    super.key,
-    required this.store,
-    required this.onSuccess,
-  });
+  const AuthScreen({super.key, required this.store, required this.onSuccess});
 
   @override
   State<AuthScreen> createState() => _AuthScreenState();
@@ -27,6 +23,8 @@ class _AuthScreenState extends State<AuthScreen> {
   bool _isLogin = true;
   String _role = 'job requester';
   String? _errorMessage;
+  bool hidenSP = true;
+  bool hidenSCP = true;
 
   @override
   void dispose() {
@@ -58,7 +56,7 @@ class _AuthScreenState extends State<AuthScreen> {
       labelText: label,
       hintText: hint,
       filled: true,
-      fillColor: Colors.white,
+      fillColor: AppColors.card,
       prefixIcon: Icon(prefixIcon, color: AppColors.primary),
       suffixIcon: suffixIcon,
       border: _buildBorder(),
@@ -111,11 +109,11 @@ class _AuthScreenState extends State<AuthScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(_isLogin ? 'Login' : 'Sign Up'),
-        backgroundColor: AppColors.text,
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.header,
+        foregroundColor: AppColors.onHeader,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(14.0),
+        padding: EdgeInsets.all(14.0),
         child: Form(
           key: _formKey,
           child: ListView(
@@ -125,37 +123,41 @@ class _AuthScreenState extends State<AuthScreen> {
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                        _isLogin ? AppColors.primary : AppColors.secondary,
-                        foregroundColor:
-                        _isLogin ? Colors.white : AppColors.text,
+                        backgroundColor: _isLogin
+                            ? AppColors.primary
+                            : AppColors.secondary,
+                        foregroundColor: _isLogin
+                            ? Colors.white
+                            : AppColors.text,
                       ),
                       onPressed: () => setState(() {
                         _isLogin = true;
                         _errorMessage = null;
                       }),
-                      child: const Text('Login'),
+                      child: Text('Login'),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 10),
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                        !_isLogin ? AppColors.primary : AppColors.secondary,
-                        foregroundColor:
-                        !_isLogin ? Colors.white : AppColors.text,
+                        backgroundColor: !_isLogin
+                            ? AppColors.primary
+                            : AppColors.secondary,
+                        foregroundColor: !_isLogin
+                            ? Colors.white
+                            : AppColors.text,
                       ),
                       onPressed: () => setState(() {
                         _isLogin = false;
                         _errorMessage = null;
                       }),
-                      child: const Text('Sign Up'),
+                      child: Text('Sign Up'),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               if (!_isLogin) ...[
                 TextFormField(
                   controller: _nameController,
@@ -165,9 +167,9 @@ class _AuthScreenState extends State<AuthScreen> {
                     prefixIcon: Icons.person_outline,
                   ),
                   validator: (val) =>
-                  (val == null || val.trim().isEmpty) ? 'Enter name' : null,
+                      (val == null || val.trim().isEmpty) ? 'Enter name' : null,
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
               ],
               TextFormField(
                 controller: _emailController,
@@ -184,7 +186,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   return null;
                 },
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               TextFormField(
                 controller: _passwordController,
                 obscureText: true,
@@ -192,6 +194,18 @@ class _AuthScreenState extends State<AuthScreen> {
                   label: 'Password',
                   hint: 'Enter your password',
                   prefixIcon: Icons.lock_outline,
+                    suffixIcon: IconButton(
+                        icon: hidenSP
+                            ? Icon(Icons.visibility_off)
+                            : Icon(Icons.visibility),
+                        onPressed:() {
+                          setState(() {
+                            hidenSP = !hidenSP;
+                          });
+
+                        }
+                    )
+
                 ),
                 validator: (val) {
                   if (val == null || val.length < 8) {
@@ -201,14 +215,25 @@ class _AuthScreenState extends State<AuthScreen> {
                 },
               ),
               if (!_isLogin) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 TextFormField(
                   controller: _confirmPasswordController,
-                  obscureText: true,
+                  obscureText:hidenSCP,
                   decoration: _buildDecoration(
                     label: 'Confirm Password',
                     hint: 'Re-enter your password',
                     prefixIcon: Icons.lock_reset_outlined,
+                    suffixIcon: IconButton(
+                    icon: hidenSCP
+                    ? Icon(Icons.visibility_off)
+                    : Icon(Icons.visibility),
+                    onPressed:() {
+                      setState(() {
+                        hidenSCP = !hidenSCP;
+                      });
+
+                    }
+                    )
                   ),
                   validator: (val) {
                     if (val != _passwordController.text) {
@@ -217,27 +242,27 @@ class _AuthScreenState extends State<AuthScreen> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 Row(
                   children: [
-                    const Text('Role: '),
+                    Text('Role: '),
                     Radio<String>(
                       value: 'job requester',
                       groupValue: _role,
                       activeColor: AppColors.primary,
                       onChanged: (val) => setState(() => _role = val!),
                     ),
-                    const Text('Requester'),
+                    Text('Requester'),
                     Radio<String>(
                       value: 'skill provider',
                       groupValue: _role,
                       activeColor: AppColors.primary,
                       onChanged: (val) => setState(() => _role = val!),
                     ),
-                    const Text('Provider'),
+                    Text('Provider'),
                   ],
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
                 TextFormField(
                   controller: _bioController,
                   maxLength: 150,
@@ -252,18 +277,15 @@ class _AuthScreenState extends State<AuthScreen> {
                 ),
               ],
               if (_errorMessage != null) ...[
-                const SizedBox(height: 10),
-                Text(
-                  _errorMessage!,
-                  style: const TextStyle(color: Colors.red),
-                ),
+                SizedBox(height: 10),
+                Text(_errorMessage!, style: TextStyle(color: Colors.red)),
               ],
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  padding: EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

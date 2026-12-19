@@ -36,7 +36,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   }
 
   Widget _buildHeader() {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.fromLTRB(20, 20, 20, 24),
 
       child: Column(
@@ -56,7 +56,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
           Text(
             'Discover tasks and talented people',
-            style: TextStyle(color: AppColors.secondary, fontSize: 14),
+            style: TextStyle(color: AppColors.onHeader.withValues(alpha: 0.75), fontSize: 14),
           ),
         ],
       ),
@@ -67,16 +67,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
     return TextField(
       controller: _searchController,
 
-      style: const TextStyle(color: AppColors.text),
+      style: TextStyle(color: AppColors.text),
 
       decoration: InputDecoration(
         hintText: 'Search tasks or skills...',
 
-        prefixIcon: const Icon(Icons.search, color: AppColors.primary),
+        prefixIcon: Icon(Icons.search, color: AppColors.primary),
 
         suffixIcon: _searchController.text.isNotEmpty
             ? IconButton(
-          icon: const Icon(Icons.clear, color: AppColors.primary),
+          icon: Icon(Icons.clear, color: AppColors.primary),
           onPressed: () {
             _searchController.clear();
             widget.store.setSearchQuery('');
@@ -86,7 +86,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             : null,
 
         filled: true,
-        fillColor: Colors.white,
+        fillColor: AppColors.card,
 
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
@@ -95,7 +95,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.primary),
+          borderSide: BorderSide(color: AppColors.primary),
         ),
       ),
 
@@ -108,7 +108,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   Widget _buildSwitch(bool isSkills) {
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: EdgeInsets.all(4),
 
       decoration: BoxDecoration(
         color: AppColors.secondary,
@@ -152,7 +152,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       },
 
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        padding: EdgeInsets.symmetric(vertical: 14),
 
         decoration: BoxDecoration(
           color: selected ? AppColors.primary : Colors.transparent,
@@ -170,7 +170,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               color: selected ? Colors.white : AppColors.text,
             ),
 
-            const SizedBox(width: 8),
+            SizedBox(width: 8),
 
             Flexible(
               child: Text(
@@ -203,14 +203,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   category.toLowerCase();
 
           return Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: EdgeInsets.only(right: 8),
 
             child: FilterChip(
               label: Text(category),
 
               selected: isSelected,
 
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.card,
               selectedColor: AppColors.primary,
 
               showCheckmark: false,
@@ -255,16 +255,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
 
           children: [
-            Container(color: AppColors.text, child: _buildHeader()),
+            Container(color: AppColors.header, child: _buildHeader()),
 
             Expanded(
               child: Container(
-                color: AppColors.text,
+                color: AppColors.header,
 
                 child: Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(16),
 
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.background,
 
                     borderRadius: BorderRadius.vertical(
@@ -278,15 +278,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     children: [
                       _buildSearchField(),
 
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
 
                       _buildSwitch(isSkills),
 
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
 
                       _buildCategories(categories),
 
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
 
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -296,7 +296,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             child: Text(
                               isSkills ? 'Available Skills' : 'Available Tasks',
 
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.text,
@@ -307,11 +307,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           Text(
                             '${isSkills ? skillsList.length : tasksList.length} results',
 
-                            style: const TextStyle(color: AppColors.primary),
+                            style: TextStyle(color: AppColors.primary),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
 
                       Expanded(
                         child: isSkills
@@ -321,9 +321,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             final skill = skillsList[index];
 
                             return Card(
-                              color: Colors.white,
+                              color: AppColors.card,
                               child: ListTile(
-                                leading: const Icon(
+                                leading: Icon(
                                   Icons.workspace_premium_outlined,
                                   color: AppColors.primary,
                                 ),

@@ -19,16 +19,16 @@ class TaskCard extends StatelessWidget {
       textDirection: TextDirection.ltr,
 
       child: Card(
-        color: Colors.white,
+        color: AppColors.card,
         elevation: 0,
-        margin: const EdgeInsets.only(bottom: 12),
+        margin: EdgeInsets.only(bottom: 12),
 
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
 
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16),
 
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,20 +38,20 @@ class TaskCard extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(12),
+                    padding: EdgeInsets.all(12),
 
                     decoration: BoxDecoration(
                       color: AppColors.secondary,
                       borderRadius: BorderRadius.circular(12),
                     ),
 
-                    child: const Icon(
+                    child: Icon(
                       Icons.assignment_outlined,
                       color: AppColors.primary,
                     ),
                   ),
 
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12),
 
                   Expanded(
                     child: Column(
@@ -62,18 +62,18 @@ class TaskCard extends StatelessWidget {
                         Text(
                           task.title,
                           textAlign: TextAlign.left,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: AppColors.text,
                           ),
                         ),
 
-                        const SizedBox(height: 4),
+                        SizedBox(height: 4),
 
                         Text(
                           task.category,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.primary,
                           ),
                         ),
@@ -82,7 +82,7 @@ class TaskCard extends StatelessWidget {
                   ),
 
                   Container(
-                    padding: const EdgeInsets.all(8),
+                    padding: EdgeInsets.all(8),
 
                     decoration: BoxDecoration(
                       color: AppColors.accent.withValues(
@@ -93,7 +93,7 @@ class TaskCard extends StatelessWidget {
 
                     child: Text(
                       '${task.budget} ${task.currency}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.text,
                         fontWeight: FontWeight.bold,
                       ),
@@ -102,7 +102,7 @@ class TaskCard extends StatelessWidget {
                 ],
               ),
 
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
 
               // Task description
               Text(
@@ -111,23 +111,23 @@ class TaskCard extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
 
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.text,
                 ),
               ),
 
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
 
               // Deadline
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.calendar_today_outlined,
                     color: AppColors.primary,
                     size: 16,
                   ),
 
-                  const SizedBox(width: 6),
+                  SizedBox(width: 6),
 
                   Expanded(
                     child: Text(
@@ -135,7 +135,7 @@ class TaskCard extends StatelessWidget {
                           '${task.deadline.month}/'
                           '${task.deadline.year}',
 
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.text,
                         fontSize: 12,
                       ),
@@ -143,7 +143,7 @@ class TaskCard extends StatelessWidget {
                   ),
 
                   if (isExpired)
-                    const Text(
+                    Text(
                       'Expired',
                       style: TextStyle(
                         color: Colors.orange,
@@ -153,22 +153,22 @@ class TaskCard extends StatelessWidget {
                 ],
               ),
 
-              const Divider(height: 24),
+              Divider(height: 24),
 
               // Requester and details
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.account_circle_outlined,
                     color: AppColors.primary,
                   ),
 
-                  const SizedBox(width: 6),
+                  SizedBox(width: 6),
 
                   Expanded(
                     child: Text(
                       task.requester.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.text,
                       ),
                     ),

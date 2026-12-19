@@ -57,7 +57,7 @@ class _MainShellState extends State<MainShell> {
 
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(
+          padding: EdgeInsets.fromLTRB(
             16, 8, 16, 12,
           ),
 
@@ -67,12 +67,12 @@ class _MainShellState extends State<MainShell> {
             child: BottomNavigationBar(
               currentIndex: _tabIndex,
 
-              backgroundColor: AppColors.text,
+              backgroundColor: AppColors.header,
 
-              selectedItemColor: Colors.white,
+              selectedItemColor: AppColors.onHeader,
 
               unselectedItemColor:
-              AppColors.secondary.withOpacity(0.7),
+              AppColors.onHeader.withValues(alpha: 0.65),
 
               type: BottomNavigationBarType.fixed,
 
@@ -87,7 +87,7 @@ class _MainShellState extends State<MainShell> {
                 });
               },
 
-              items: const [
+              items: [
                 BottomNavigationBarItem(
                   icon: Icon(Icons.person_outline),
                   activeIcon: Icon(Icons.person),

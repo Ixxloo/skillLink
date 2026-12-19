@@ -8,6 +8,8 @@ import 'package:flutterproject/models/users.dart';
 
 enum ExploreType { skills, tasks }
 
+const Object _undefined = Object();
+
 class AppStore extends ChangeNotifier {
   UserModel? _currentUser;
   final List<TaskModel> _tasks = List<TaskModel>.from(initialTasks);
@@ -15,6 +17,7 @@ class AppStore extends ChangeNotifier {
   String _searchQuery = '';
   String _selectedCategory = 'All';
   ExploreType _exploreType = ExploreType.skills;
+  bool _isDarkMode = false;
 
   AppStore() {
     _applyDefaultExploreTypeForRole(
@@ -30,6 +33,7 @@ class AppStore extends ChangeNotifier {
   String get searchQuery => _searchQuery;
   String get selectedCategory => _selectedCategory;
   ExploreType get exploreType => _exploreType;
+  bool get isDarkMode => _isDarkMode;
 
   String _formatCategory(String raw) {
     final trimmed = raw.trim().toLowerCase();
@@ -277,6 +281,13 @@ class AppStore extends ChangeNotifier {
     required String role,
     required String bio,
   }) {
+    if (password.length < 8) {
+      throw ArgumentError('Password must be at least 8 characters long');
+    }
+    final cleanEmail = email.trim().toLowerCase();
+    if (users.any((u) => u.email.trim().toLowerCase() == cleanEmail)) {
+      throw ArgumentError('An account with this email already exists');
+    }
     final newUser = UserModel(
       id: 'u_${DateTime.now().millisecondsSinceEpoch}',
       name: name.trim(),
@@ -299,22 +310,49 @@ class AppStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setDarkMode(bool isDark) {
+    if (_isDarkMode == isDark) return;
+    _isDarkMode = isDark;
+    notifyListeners();
+  }
+
   void updateCurrentUser({
     required String name,
     required String email,
     required Role role,
     required String bio,
+    Object? imageURL = _undefined,
     bool syncExploreMode = true,
   }) {
     final user = _currentUser;
     if (user == null) return;
 
-    _currentUser = user.modifyUser(
+    final updatedUser = user.modifyUser(
       name: name.trim(),
       email: email.trim(),
       role: role,
       bio: bio.trim(),
+      imageURL: identical(imageURL, _undefined) ? user.imageURL : imageURL,
     );
+    _currentUser = updatedUser;
+
+    for (int i = 0; i < users.length; i++) {
+      if (users[i].id == updatedUser.id) {
+        users[i] = updatedUser;
+        break;
+      }
+    }
+    for (int i = 0; i < _tasks.length; i++) {
+      if (_tasks[i].requester.id == updatedUser.id) {
+        _tasks[i] = _tasks[i].modifyTask(requester: updatedUser);
+      }
+    }
+    for (int i = 0; i < _skills.length; i++) {
+      if (_skills[i].performer.id == updatedUser.id) {
+        _skills[i] = _skills[i].modifySkill(performer: updatedUser);
+      }
+    }
+
     if (syncExploreMode) {
       _applyDefaultExploreTypeForRole(_currentUser!.role);
     }

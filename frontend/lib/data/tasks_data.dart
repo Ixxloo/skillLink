@@ -1,7 +1,6 @@
 
 import 'package:flutterproject/data/users_data.dart';
 import 'package:flutterproject/models/tasks.dart';
-import 'package:flutterproject/cards/task_card.dart';
 
 final List<TaskModel> initialTasks = [
   TaskModel(
@@ -11,7 +10,7 @@ final List<TaskModel> initialTasks = [
     category: "Translation",
     budget: 35,
     currency: "USD",
-    deadline: DateTime(2026, 12, 10),
+    deadline: DateTime(2027, 1, 15),
     requester: users[0],
   ),
 ];

@@ -3,6 +3,7 @@ import 'package:flutterproject/models/skills.dart';
 import 'package:flutterproject/models/tasks.dart';
 import 'package:flutterproject/models/users.dart';
 import 'package:flutterproject/screens/auth_screen.dart';
+import 'package:flutterproject/screens/settings_screen.dart';
 import 'package:flutterproject/screens/welcome_screen.dart';
 import 'package:flutterproject/store/app_store.dart';
 import 'package:flutterproject/theme/app_colors.dart';
@@ -33,6 +34,18 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  void _openSettings(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SettingsScreen(
+          store: store,
+          onChanged: onChanged,
+        ),
+      ),
+    );
+  }
+
   OutlineInputBorder _buildBorder({Color? color, double width = 1.2}) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
@@ -51,7 +64,7 @@ class ProfileScreen extends StatelessWidget {
       labelText: label,
       hintText: hint,
       filled: true,
-      fillColor: Colors.white,
+      fillColor: AppColors.card,
       border: _buildBorder(),
       enabledBorder: _buildBorder(),
       focusedBorder: _buildBorder(color: AppColors.primary, width: 1.8),
@@ -65,7 +78,7 @@ class ProfileScreen extends StatelessWidget {
       return CircleAvatar(
         radius: radius,
         backgroundColor: AppColors.secondary,
-        child: const Icon(Icons.person, color: AppColors.primary),
+        child: Icon(Icons.person, color: AppColors.primary),
       );
     }
 
@@ -74,7 +87,7 @@ class ProfileScreen extends StatelessWidget {
         ? Image.network(
       path,
       fit: BoxFit.cover,
-      errorBuilder: (_, __, ___) => const Icon(
+      errorBuilder: (_, __, ___) => Icon(
         Icons.person,
         color: AppColors.primary,
       ),
@@ -82,7 +95,7 @@ class ProfileScreen extends StatelessWidget {
         : Image.asset(
       path,
       fit: BoxFit.cover,
-      errorBuilder: (_, __, ___) => const Icon(
+      errorBuilder: (_, __, ___) => Icon(
         Icons.person,
         color: AppColors.primary,
       ),
@@ -122,13 +135,13 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     backgroundColor: AppColors.primary,
-                    child: const Icon(
+                    child: Icon(
                       Icons.support_agent_outlined,
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  const Text(
+                  SizedBox(height: 10),
+                  Text(
                     'Contact & Support',
                     style: TextStyle(
                       fontSize: 18,
@@ -139,7 +152,7 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const ListTile(
+            ListTile(
               leading: Icon(Icons.email_outlined, color: AppColors.primary),
               title: Text(
                 'Email',
@@ -153,7 +166,7 @@ class ProfileScreen extends StatelessWidget {
                 style: TextStyle(color: AppColors.text),
               ),
             ),
-            const ListTile(
+            ListTile(
               leading: Icon(Icons.phone_outlined, color: AppColors.primary),
               title: Text(
                 'Phone',
@@ -167,7 +180,7 @@ class ProfileScreen extends StatelessWidget {
                 style: TextStyle(color: AppColors.text),
               ),
             ),
-            const ListTile(
+            ListTile(
               leading: Icon(
                 Icons.location_on_outlined,
                 color: AppColors.primary,
@@ -190,96 +203,6 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  void _editProfileDialog(BuildContext context, UserModel user) {
-    final nameController = TextEditingController(text: user.name);
-    final emailController = TextEditingController(text: user.email);
-    final bioController = TextEditingController(text: user.bio);
-
-    showDialog(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          backgroundColor: AppColors.background,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          title: const Text(
-            'Edit Profile',
-            style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold),
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(
-                  controller: nameController,
-                  decoration: _buildDecoration(
-                    label: 'Name',
-                    hint: 'Enter your name',
-                  ),
-                ),
-                const SizedBox(height: 10),
-                TextFormField(
-                  controller: emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: _buildDecoration(
-                    label: 'Email',
-                    hint: 'Enter your email',
-                  ),
-                ),
-                const SizedBox(height: 10),
-                TextFormField(
-                  controller: bioController,
-                  maxLength: 150,
-                  minLines: 2,
-                  maxLines: 4,
-                  keyboardType: TextInputType.multiline,
-                  decoration: _buildDecoration(
-                    label: 'Bio',
-                    hint: 'Enter bio',
-                  ),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              style: TextButton.styleFrom(foregroundColor: AppColors.text),
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              onPressed: () {
-                if (nameController.text.trim().isEmpty) return;
-                if (emailController.text.trim().isEmpty ||
-                    !emailController.text.contains('@')) {
-                  return;
-                }
-                store.updateCurrentUser(
-                  name: nameController.text,
-                  email: emailController.text,
-                  role: user.role,
-                  bio: bioController.text,
-                  syncExploreMode: false,
-                );
-                onChanged();
-                Navigator.pop(dialogContext);
-              },
-              child: const Text('Save'),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   void _editSkillDialog(BuildContext context, SkillModel skill) {
     final titleController = TextEditingController(text: skill.title);
     final categoryController = TextEditingController(text: skill.category);
@@ -293,7 +216,7 @@ class ProfileScreen extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Text(
+          title: Text(
             'Edit Skill',
             style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold),
           ),
@@ -308,7 +231,7 @@ class ProfileScreen extends StatelessWidget {
                     hint: 'Enter title',
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 TextFormField(
                   controller: categoryController,
                   decoration: _buildDecoration(
@@ -316,7 +239,7 @@ class ProfileScreen extends StatelessWidget {
                     hint: 'Enter category',
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 TextFormField(
                   controller: descController,
                   decoration: _buildDecoration(
@@ -331,7 +254,7 @@ class ProfileScreen extends StatelessWidget {
             TextButton(
               style: TextButton.styleFrom(foregroundColor: AppColors.text),
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
+              child: Text('Cancel'),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -343,6 +266,8 @@ class ProfileScreen extends StatelessWidget {
               ),
               onPressed: () {
                 if (titleController.text.trim().isEmpty) return;
+                if (categoryController.text.trim().isEmpty) return;
+                if (descController.text.trim().isEmpty) return;
                 store.updateMySkill(
                   id: skill.id,
                   title: titleController.text,
@@ -352,7 +277,7 @@ class ProfileScreen extends StatelessWidget {
                 onChanged();
                 Navigator.pop(dialogContext);
               },
-              child: const Text('Save'),
+              child: Text('Save'),
             ),
           ],
         );
@@ -376,7 +301,7 @@ class ProfileScreen extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Text(
+          title: Text(
             'Edit Task',
             style: TextStyle(color: AppColors.text, fontWeight: FontWeight.bold),
           ),
@@ -391,7 +316,7 @@ class ProfileScreen extends StatelessWidget {
                     hint: 'Enter title',
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 TextFormField(
                   controller: categoryController,
                   decoration: _buildDecoration(
@@ -399,7 +324,7 @@ class ProfileScreen extends StatelessWidget {
                     hint: 'Enter category',
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 TextFormField(
                   controller: descController,
                   decoration: _buildDecoration(
@@ -407,7 +332,7 @@ class ProfileScreen extends StatelessWidget {
                     hint: 'Enter description',
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 TextFormField(
                   controller: budgetController,
                   keyboardType: TextInputType.number,
@@ -416,7 +341,7 @@ class ProfileScreen extends StatelessWidget {
                     hint: 'Enter budget',
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 DropdownButtonFormField<String>(items: currencies, initialValue: selectedCurrency,
                     decoration: _buildDecoration(label: "Currency", hint: "select currency"),
                     onChanged: (s){
@@ -429,7 +354,7 @@ class ProfileScreen extends StatelessWidget {
             TextButton(
               style: TextButton.styleFrom(foregroundColor: AppColors.text),
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
+              child: Text('Cancel'),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -441,8 +366,11 @@ class ProfileScreen extends StatelessWidget {
               ),
               onPressed: () {
                 if (titleController.text.trim().isEmpty) return;
+                if (categoryController.text.trim().isEmpty) return;
+                if (descController.text.trim().isEmpty) return;
                 final updatedBudget =
-                    double.tryParse(budgetController.text) ?? task.budget;
+                    double.tryParse(budgetController.text.trim());
+                if (updatedBudget == null || updatedBudget <= 0) return;
                 store.updateMyTask(
                   id: task.id,
                   title: titleController.text,
@@ -455,7 +383,7 @@ class ProfileScreen extends StatelessWidget {
                 onChanged();
                 Navigator.pop(dialogContext);
               },
-              child: const Text('Save'),
+              child: Text('Save'),
             ),
           ],
         );
@@ -472,23 +400,30 @@ class ProfileScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         drawer: _buildContactDrawer(context, null),
         appBar: AppBar(
-          title: const Text('Profile'),
-          backgroundColor: AppColors.text,
-          foregroundColor: Colors.white,
+          title: Text('Profile'),
+          backgroundColor: AppColors.header,
+          foregroundColor: AppColors.onHeader,
+          actions: [
+            IconButton(
+              tooltip: 'Settings',
+              icon: Icon(Icons.settings_outlined),
+              onPressed: () => _openSettings(context),
+            ),
+          ],
         ),
         body: Padding(
-          padding: const EdgeInsets.all(14.0),
+          padding: EdgeInsets.all(14.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Card(
-                color: Colors.white,
+                color: AppColors.card,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const ListTile(
+                child: ListTile(
                   leading: Icon(
                     Icons.person_outline,
                     size: 36,
@@ -507,18 +442,18 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  padding: EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 onPressed: () => _openAuth(context),
-                child: const Text('Login / Sign Up'),
+                child: Text('Login / Sign Up'),
               ),
             ],
           ),
@@ -530,16 +465,23 @@ class ProfileScreen extends StatelessWidget {
       backgroundColor: AppColors.background,
       drawer: _buildContactDrawer(context, user),
       appBar: AppBar(
-        title: const Text('Profile'),
-        backgroundColor: AppColors.text,
-        foregroundColor: Colors.white,
+        title: Text('Profile'),
+        backgroundColor: AppColors.header,
+        foregroundColor: AppColors.onHeader,
+        actions: [
+          IconButton(
+            tooltip: 'Settings',
+            icon: Icon(Icons.settings_outlined),
+            onPressed: () => _openSettings(context),
+          ),
+        ],
       ),
       body: Padding(
-        padding: const EdgeInsets.all(14.0),
+        padding: EdgeInsets.all(14.0),
         child: ListView(
           children: [
             Card(
-              color: Colors.white,
+              color: AppColors.card,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
@@ -548,7 +490,7 @@ class ProfileScreen extends StatelessWidget {
                 leading: _buildAvatar(user.imageURL, radius: 24),
                 title: Text(
                   user.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.text,
                     fontWeight: FontWeight.bold,
                   ),
@@ -556,21 +498,18 @@ class ProfileScreen extends StatelessWidget {
                 subtitle: Text(
                   '${user.email}\nRole: ${user.role.name}\n${user.bio}',
                   softWrap: true,
-                  style: const TextStyle(color: AppColors.text),
+                  style: TextStyle(color: AppColors.text),
                 ),
                 isThreeLine: true,
-                trailing: IconButton(
-                  icon: const Icon(Icons.edit, color: AppColors.primary),
-                  onPressed: () => _editProfileDialog(context, user),
-                ),
+
               ),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                padding: EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -587,14 +526,14 @@ class ProfileScreen extends StatelessWidget {
                 );
                 onChanged();
               },
-              child: const Text('Switch Role (Requester / Provider)'),
+              child: Text('Switch Role (Requester / Provider)'),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             OutlinedButton(
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primary,
-                side: const BorderSide(color: AppColors.primary),
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                side: BorderSide(color: AppColors.primary),
+                padding: EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -609,10 +548,10 @@ class ProfileScreen extends StatelessWidget {
                       (route) => false,
                 );
               },
-              child: const Text('Log Out'),
+              child: Text('Log Out'),
             ),
-            const SizedBox(height: 16),
-            const Text(
+            SizedBox(height: 16),
+            Text(
               'My Skills',
               style: TextStyle(
                 fontSize: 18,
@@ -620,10 +559,10 @@ class ProfileScreen extends StatelessWidget {
                 color: AppColors.text,
               ),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             ...store.mySkills.map(
                   (s) => Card(
-                color: Colors.white,
+                color: AppColors.card,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -631,24 +570,24 @@ class ProfileScreen extends StatelessWidget {
                 child: ListTile(
                   title: Text(
                     s.title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.text,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   subtitle: Text(
                     s.category,
-                    style: const TextStyle(color: AppColors.primary),
+                    style: TextStyle(color: AppColors.primary),
                   ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.edit, color: AppColors.primary),
+                        icon: Icon(Icons.edit, color: AppColors.primary),
                         onPressed: () => _editSkillDialog(context, s),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
+                        icon: Icon(Icons.delete, color: Colors.red),
                         onPressed: () {
                           store.removeMySkill(s.id);
                           onChanged();
@@ -659,8 +598,8 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 16),
-            const Text(
+            SizedBox(height: 16),
+            Text(
               'My Tasks',
               style: TextStyle(
                 fontSize: 18,
@@ -668,10 +607,10 @@ class ProfileScreen extends StatelessWidget {
                 color: AppColors.text,
               ),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             ...store.myTasks.map(
                   (t) => Card(
-                color: Colors.white,
+                color: AppColors.card,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -679,24 +618,24 @@ class ProfileScreen extends StatelessWidget {
                 child: ListTile(
                   title: Text(
                     t.title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.text,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   subtitle: Text(
                     '${t.category} • ${t.budget} ${t.currency}',
-                    style: const TextStyle(color: AppColors.primary),
+                    style: TextStyle(color: AppColors.primary),
                   ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.edit, color: AppColors.primary),
+                        icon: Icon(Icons.edit, color: AppColors.primary),
                         onPressed: () => _editTaskDialog(context, t),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
+                        icon: Icon(Icons.delete, color: Colors.red),
                         onPressed: () {
                           store.removeMyTask(t.id);
                           onChanged();

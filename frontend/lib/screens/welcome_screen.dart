@@ -42,12 +42,12 @@ class WelcomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('SkillLink'),
-        backgroundColor: AppColors.text,
-        foregroundColor: Colors.white,
+        title: Text('SkillLink'),
+        backgroundColor: AppColors.header,
+        foregroundColor: AppColors.onHeader,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding: EdgeInsets.all(20.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,8 +57,8 @@ class WelcomeScreen extends StatelessWidget {
               size: 72,
               color: AppColors.accent,
             ),
-            const SizedBox(height: 16),
-            const Text(
+            SizedBox(height: 16),
+            Text(
               'Welcome to SkillLink',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -67,7 +67,7 @@ class WelcomeScreen extends StatelessWidget {
                 color: AppColors.text,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Text(
               'Swap skills, post tasks, and collaborate easily.',
               textAlign: TextAlign.center,
@@ -76,31 +76,31 @@ class WelcomeScreen extends StatelessWidget {
                 color: AppColors.text.withValues(alpha: 0.75),
               ),
             ),
-            const SizedBox(height: 28),
+            SizedBox(height: 28),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                padding: EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
               onPressed: () => _openAuth(context),
-              child: const Text('Login / Sign Up'),
+              child: Text('Login / Sign Up'),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             OutlinedButton(
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primary,
-                side: const BorderSide(color: AppColors.primary),
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                side: BorderSide(color: AppColors.primary),
+                padding: EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
               onPressed: () => _enterApp(context),
-              child: const Text('Explore as Guest'),
+              child: Text('Explore as Guest'),
             ),
           ],
         ),
