@@ -294,9 +294,9 @@ class AppStore extends ChangeNotifier {
       email: email.trim(),
       password: password,
       role: role.toLowerCase().contains('provider') ||
-        role.toLowerCase().contains('performer')
-        ? Role.performer
-        : Role.requester,
+          role.toLowerCase().contains('performer')
+          ? Role.performer
+          : Role.requester,
       bio: bio.trim().isEmpty ? 'SkillLink member' : bio.trim(),
     );
     users.add(newUser);
@@ -321,6 +321,7 @@ class AppStore extends ChangeNotifier {
     required String email,
     required Role role,
     required String bio,
+    String? password,
     Object? imageURL = _undefined,
     bool syncExploreMode = true,
   }) {
@@ -332,6 +333,7 @@ class AppStore extends ChangeNotifier {
       email: email.trim(),
       role: role,
       bio: bio.trim(),
+      password: password,
       imageURL: identical(imageURL, _undefined) ? user.imageURL : imageURL,
     );
     _currentUser = updatedUser;

@@ -526,7 +526,7 @@ class ProfileScreen extends StatelessWidget {
                 );
                 onChanged();
               },
-              child: Text('Switch Role (Requester / Provider)'),
+              child: Text('Switch Role'),
             ),
             SizedBox(height: 8),
             OutlinedButton(

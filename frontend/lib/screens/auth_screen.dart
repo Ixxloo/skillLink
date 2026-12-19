@@ -67,6 +67,18 @@ class _AuthScreenState extends State<AuthScreen> {
     );
   }
 
+  void _switchMode(bool isLogin) {
+    setState(() {
+      _isLogin = isLogin;
+      _errorMessage = null;
+      hidenSP = true;
+      hidenSCP = true;
+      _passwordController.clear();
+      _confirmPasswordController.clear();
+    });
+    _formKey.currentState?.reset();
+  }
+
   void _submit() {
     setState(() => _errorMessage = null);
     if (!_formKey.currentState!.validate()) return;
@@ -130,10 +142,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             ? Colors.white
                             : AppColors.text,
                       ),
-                      onPressed: () => setState(() {
-                        _isLogin = true;
-                        _errorMessage = null;
-                      }),
+                      onPressed: () => _switchMode(true),
                       child: Text('Login'),
                     ),
                   ),
@@ -148,10 +157,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             ? Colors.white
                             : AppColors.text,
                       ),
-                      onPressed: () => setState(() {
-                        _isLogin = false;
-                        _errorMessage = null;
-                      }),
+                      onPressed: () => _switchMode(false),
                       child: Text('Sign Up'),
                     ),
                   ),
@@ -167,7 +173,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     prefixIcon: Icons.person_outline,
                   ),
                   validator: (val) =>
-                      (val == null || val.trim().isEmpty) ? 'Enter name' : null,
+                  (val == null || val.trim().isEmpty) ? 'Enter name' : null,
                 ),
                 SizedBox(height: 12),
               ],
@@ -189,23 +195,21 @@ class _AuthScreenState extends State<AuthScreen> {
               SizedBox(height: 12),
               TextFormField(
                 controller: _passwordController,
-                obscureText: true,
+                obscureText: hidenSP,
                 decoration: _buildDecoration(
                   label: 'Password',
                   hint: 'Enter your password',
                   prefixIcon: Icons.lock_outline,
-                    suffixIcon: IconButton(
-                        icon: hidenSP
-                            ? Icon(Icons.visibility_off)
-                            : Icon(Icons.visibility),
-                        onPressed:() {
-                          setState(() {
-                            hidenSP = !hidenSP;
-                          });
-
-                        }
-                    )
-
+                  suffixIcon: IconButton(
+                    icon: hidenSP
+                        ? Icon(Icons.visibility_off)
+                        : Icon(Icons.visibility),
+                    onPressed: () {
+                      setState(() {
+                        hidenSP = !hidenSP;
+                      });
+                    },
+                  ),
                 ),
                 validator: (val) {
                   if (val == null || val.length < 8) {
@@ -218,22 +222,21 @@ class _AuthScreenState extends State<AuthScreen> {
                 SizedBox(height: 12),
                 TextFormField(
                   controller: _confirmPasswordController,
-                  obscureText:hidenSCP,
+                  obscureText: hidenSCP,
                   decoration: _buildDecoration(
                     label: 'Confirm Password',
                     hint: 'Re-enter your password',
                     prefixIcon: Icons.lock_reset_outlined,
                     suffixIcon: IconButton(
-                    icon: hidenSCP
-                    ? Icon(Icons.visibility_off)
-                    : Icon(Icons.visibility),
-                    onPressed:() {
-                      setState(() {
-                        hidenSCP = !hidenSCP;
-                      });
-
-                    }
-                    )
+                      icon: hidenSCP
+                          ? Icon(Icons.visibility_off)
+                          : Icon(Icons.visibility),
+                      onPressed: () {
+                        setState(() {
+                          hidenSCP = !hidenSCP;
+                        });
+                      },
+                    ),
                   ),
                   validator: (val) {
                     if (val != _passwordController.text) {
